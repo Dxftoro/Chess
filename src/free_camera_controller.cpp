@@ -55,7 +55,7 @@ void FreeCameraController::rotate(vray::CompCamera* camera, vray::Event& evt) {
 		ctx->getWindow()->getHeight() * 0.5f
 	);
 
-	if (evt.getType() == vray::EventType::MOUSE_MOVED
+	if (evt.getType() == vray::Eid(vray::events::MOUSE_MOVED)
 		&& inputService.getCursorMode() == vray::InputService::CursorMode::DISABLED) {
 		vray::MouseMovedEvent& moveEvt = dynamic_cast<vray::MouseMovedEvent&>(evt);
 		double newX = moveEvt.getX();

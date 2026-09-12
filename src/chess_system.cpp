@@ -167,13 +167,12 @@ void ChessSystem::onPieceAdded(entt::registry& world, entt::entity entity) {
 
 	//VR_LOGIMPORTANT(pieceStr + ": aabb min " + glm::to_string(mesh->getAabbMin()) + " aabb max " + glm::to_string(mesh->getAaabbMax()));
 
-	vray::CompHitbox hitbox = {
-		.shapeType = vray::CompHitbox::ShapeType::BOX,
-		.physType = vray::CompHitbox::PhysType::KINEMATIC, // !!!
-		.size = transform.getSize(),
-		.radius = 10,
-		.mass = 1.0f
-	};
+	vray::CompHitbox hitbox(
+		vray::CompHitbox::ShapeType::BOX,
+		vray::CompHitbox::PhysType::KINEMATIC, // !!!
+		transform.getSize(),
+		1.0f
+	);
 	world.emplace<vray::CompHitbox>(entity, hitbox);
 }
 

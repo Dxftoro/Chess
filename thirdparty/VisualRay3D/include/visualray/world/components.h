@@ -17,7 +17,7 @@ namespace vray {
 	struct VRAYLIB CompTransform {
 	private:
 		/* TODO: Remake as bit-mask */
-		mutable bool dirty, sync;
+		mutable bool dirty, sync, dspatial;
 
 		glm::vec3 position;
 		glm::quat rotation;
@@ -39,14 +39,16 @@ namespace vray {
 		const glm::vec3& getPosition() const { return position; }
 		const glm::quat& getRotation() const { return rotation; }
 		const glm::vec3& getSize() const { return size; }
-		bool isDirty() const { return dirty; };
+		bool isDirty() const { return dirty; }
 		bool isSync() const { return sync; }
+		bool isDSpatial() const { return dspatial; }
 
 		void setPosition(const glm::vec3& position);
 		void setRotation(const glm::vec3& rotation);
 		void setRotation(const glm::quat& rotation);
 		void setSize(const glm::vec3& size);
 		void setDirty(bool dirty) { this->dirty = dirty; }
+		void setDSpatial(bool dspatial) { this->dspatial = dspatial; }
 		void setSync(bool sync) { this->sync = sync; };
 	};
 
@@ -73,44 +75,68 @@ namespace vray {
 	struct VRAYLIB CompCamera {
 	private:
 		bool active, viewDirty;
-
-		/* Observing data */
-		glm::mat4 viewMatrix, projectionMatrix;
-
-		/* Camera body data */
 		glm::vec3 position, rotation;
 		float fov, near, far;
 
 		void updateView();
 
 	public:
-		CompCamera(float fov, float width, float height, float near, float far);
+		CompCamera(float fov, float near, float far);
 		~CompCamera() {}
 
-		void setViewMatrix(const glm::mat4& viewMatrix);
-		void setProjectionMatrix(const glm::mat4& projectionMatrix) { this->projectionMatrix = projectionMatrix; }
 		void setPosition(const glm::vec3& position);
 		void setRotation(const glm::vec3& rotation);
-		void setProjectionBorders(float width, float height);
 		void setViewDirty(bool viewDirty) { this->viewDirty = viewDirty; }
 
-		const glm::mat4& getViewMatrix();
-		const glm::mat4& getProjectionMatrix() const { return projectionMatrix; }
 		const glm::vec3& getPosition() const { return position; }
 		const glm::vec3& getRotation() const { return rotation; }
+		float getFov() const { return fov; }
+		float getNear() const { return near; }
+		float getFar() const { return far; }
 
-		void calculateFront(glm::vec3& inFront);
+		void calculateFront(glm::vec3& inFront) const;
+		void calculateForward(glm::vec3& inForward) const;
+		void calculateRight(glm::vec3& inRight) const;
 
 		bool isActive() const { return active; }
 		bool isViewDirty() const { return viewDirty; }
 	};
 
 	struct VRAYLIB CompHitbox {
-		enum class ShapeType : short int { BOX, CAPSULE, SPHERE } shapeType;
-		enum class PhysType : short int { STATIC, DYNAMIC, KINEMATIC } physType;
+		enum class ShapeType : short int { BOX, CAPSULE, SPHERE };
+		enum class PhysType : short int { STATIC, DYNAMIC, KINEMATIC };
+
+	private:
+		ShapeType shapeType;
+		PhysType physType;
 		glm::vec3 size;
 		float radius;
 		float mass;
+		bool dirty;
+
+	public:
+		CompHitbox(ShapeType _shapeType, PhysType _physType, const glm::vec3& _size, float _mass = 10.0f)
+			: shapeType(_shapeType), physType(_physType),
+			size(_size), mass(_mass), radius(1.0f), dirty(false) {
+		}
+		
+		/* This one will construct a dynamic hitbox! */
+		CompHitbox(ShapeType _shapeType, const glm::vec3& _size, float _mass = 10.0f)
+			: shapeType(_shapeType), physType(PhysType::DYNAMIC),
+			size(_size), mass(_mass), radius(1.0f), dirty(false) {
+		}
+
+		ShapeType getShapeType() const { return shapeType; }
+		PhysType getPhysType() const { return physType; }
+		const glm::vec3& getSize() const { return size; }
+		float getRadius() const { return radius; }
+		float getMass() const { return mass; }
+		bool isDirty() const { return dirty; }
+
+		void setSize(const glm::vec3& size);
+		void setRadius(float radius);
+		void setMass(float mass);
+		void setDirty(bool dirty) { this->dirty = dirty; }
 	};
 
 	struct VRAYLIB CompVisualMaterial {

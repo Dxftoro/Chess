@@ -1,7 +1,7 @@
 #pragma once
 
 #include "enums.h"
-#include <visualray/util.h>
+#include <visualray/util/util.h>
 
 #define BOARD_DIM			8U
 #define PIECE_TYPE_COUNT	6U

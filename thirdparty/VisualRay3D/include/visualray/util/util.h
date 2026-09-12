@@ -1,12 +1,13 @@
 #pragma once
-#include "vrpch.h"
-#include "kernel.h"
+#include "../vrpch.h"
+#include "../kernel.h"
 
 namespace vray {
 
-	std::string sizeToString(size_t bytes);
-
 	float VRAYLIB frand(const float a, const float b);
+
+	template <typename T>
+	constexpr auto bitsOf(T x) { return sizeof(x) * 8; }
 
 	/* Strong typedef for numeric types. Use to avoid implicit type cast on assignment */
 	template <typename T>
@@ -48,6 +49,17 @@ namespace vray {
 		bool operator>=(const T& value) { return this->value >= value; }
 
 		constexpr T get() const { return value; }
+	};
+
+}
+
+namespace std {
+
+	template <typename T>
+	struct hash<vray::Strong<T>> {
+		size_t operator()(const vray::Strong<T>& value) const {
+			return value.get();
+		}
 	};
 
 }

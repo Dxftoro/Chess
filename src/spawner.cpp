@@ -87,15 +87,14 @@ entt::entity Spawner::spawnCell(const glm::vec3& position, float size, float hei
 	transform.setSize({ size, height, size });
 
 	// transform.setSize({ size, 0.02f, size }); <- a default one
-
-	vray::CompHitbox hitbox{
-		.shapeType = vray::CompHitbox::ShapeType::BOX,
-		.physType = vray::CompHitbox::PhysType::STATIC,
-		.size = transform.getSize(),
-		.radius = 10,
-		.mass = 10.0f
-	};
-
+	
+	vray::CompHitbox hitbox(
+		vray::CompHitbox::ShapeType::BOX,
+		vray::CompHitbox::PhysType::STATIC,
+		transform.getSize(),
+		10.0f
+	);
+	
 	//vray::CompRenderable renderable(
 	//	game.meshes.get("cube"),
 	//	game.textures.get("generic")

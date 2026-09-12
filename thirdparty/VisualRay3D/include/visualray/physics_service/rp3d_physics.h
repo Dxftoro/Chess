@@ -8,59 +8,43 @@
 
 namespace vray {
 
-	struct BodySyncData {
+	struct CompRp3dBody {
 		rp3d::RigidBody* body;
-		entt::entity entity;
+		rp3d::Collider* collider;
 	};
+	
+	class Rp3dEventListener;
 
-	using BodyTableIterator = std::unordered_map<entt::entity, BodySyncData>::iterator;
-
-	class RaycastCallback : public rp3d::RaycastCallback {
-	private:
-		std::optional<RaycastResult> lastRaycastResult;
-
-	public:
-		RaycastCallback() : lastRaycastResult(std::nullopt) {}
-
-		virtual rp3d::decimal notifyRaycastHit(const rp3d::RaycastInfo& raycastInfo) override;
-		std::optional<RaycastResult>& getLastResult() { return lastRaycastResult; }
-	};
-
-	class Rp3dEventListener : public rp3d::EventListener {
-	private:
-		IPhysics::EventCallback callback;
-
-	public:
-		Rp3dEventListener(const IPhysics::EventCallback& _callback) : callback(_callback) {}
-		void onContact(const rp3d::CollisionCallback::CallbackData& data) override;
-		void onTrigger(const rp3d::OverlapCallback::CallbackData& data) override;
-	};
-
-	class Rp3dPhysics : public IPhysics {
+	class Rp3dPhysics final : public IPhysics {
 	private:
 		rp3d::PhysicsCommon physicsCommon;
 		rp3d::PhysicsWorld* physicsWorld;
-		std::unordered_map<entt::entity, BodySyncData> bodyTable;
 		Rp3dEventListener* eventListener;
 		entt::registry& world;
 
-		using DynamicGroup = decltype(world.group<CompHitbox>(entt::get<CompTransform>));
+		using DynamicGroup = decltype(world.group<CompRp3dBody>(entt::get<CompHitbox, CompTransform>));
 		DynamicGroup dynamicGroup;
 
 	private:
-		//void onEntityAdded(entt::registry& world, entt::entity entity);
-		BodyTableIterator createPhysicsBody(entt::entity entity);
+		CompRp3dBody createPhysicsBody(entt::entity entity);
+		void onEntityAdded(entt::registry& world, entt::entity entity);
+		void onEntityRemoved(entt::registry& world, entt::entity entity);
 
 	public:
 		Rp3dPhysics(entt::registry& world);
+		~Rp3dPhysics();
 
 		void update(float deltaTime) override;
 		
-		std::optional<RaycastResult> raycast(const glm::vec3& start, const glm::vec3& end) override;
-		std::optional<RaycastResult> raycast(const glm::vec3& start, const glm::vec3& dir, float range) override;
+		virtual std::optional<RaycastResult> raycastBack(const glm::vec3& start, const glm::vec3& end) override;
+		virtual std::optional<RaycastResult> raycastFront(const glm::vec3& start, const glm::vec3& end) override;
+		virtual void raycast(const glm::vec3& start, const glm::vec3& end, const RaycastCallback& callback) override;
 		
-		bool testOverlap(entt::entity entity1, entt::entity entity2) override;
+		virtual void applyForce(entt::entity entity, const glm::vec3 worldForce) override;
+		virtual void applyForceAtPoint(entt::entity entity, const glm::vec3 worldForce, const glm::vec3 worldPoint) override;
+		virtual void applyTorque(entt::entity entity, const glm::vec3& worldTorque) override;
 
+		bool testOverlap(entt::entity entity1, entt::entity entity2) override;
 		void setEventCallback(const EventCallback& callback) override;
 
 		rp3d::DebugRenderer& getDebugRenderer() const;

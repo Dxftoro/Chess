@@ -51,7 +51,6 @@ public:
 		player = game.world.create();
 
 		camera = &game.world.emplace<vray::CompCamera>(player, engine.cameraSystem.createCamera(95.0f, 0.01f, 70.0f));
-		engine.cameraSystem.setActiveCamera(camera);
 		camera->setPosition({ 0.0f, 0.63f, -0.46f });
 
 		float pitch = glm::degrees(
@@ -80,6 +79,8 @@ public:
 		freeCamController.setGame(this);
 		freeCamController.setLocked(false);
 		freeCamController.setMoveSpeed(1.0f);
+
+		engine.cameraSystem.setActiveCamera(camera);
 
 		spawner = new Spawner(game);
 
@@ -201,7 +202,9 @@ std::optional<vray::RaycastResult> Chess::click(float mouseX, float mouseY, floa
 		float x = (2.0f * mouseX) / getWindow()->getWidth() - 1.0f;
 		float y = 1.0f - (2.0f * mouseY) / (getWindow()->getHeight());
 
-		glm::mat4 inverseView = glm::inverse(camera->getProjectionMatrix() * camera->getViewMatrix());
+		glm::mat4 inverseView = glm::inverse(
+			engine.cameraSystem.getProjectionMatrix() * engine.cameraSystem.getViewMatrix()
+		);
 
 		glm::vec4 ndcNear(x, y, -1.0f, 1.0f);
 		glm::vec4 ndcFar(x, y, 1.0f, 1.0f);
@@ -222,7 +225,7 @@ std::optional<vray::RaycastResult> Chess::click(float mouseX, float mouseY, floa
 	glm::vec3 end = start + direction * distance;
 
 	//engine.physicsDebugSystem->pushDebugLine(start, end);
-	return engine.physics->raycast(start, end);
+	return engine.physics->raycastFront(start, end);
 }
 
 void Chess::setupCommands() {
