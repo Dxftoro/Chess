@@ -347,6 +347,6 @@ void ChessSystem::deselect(entt::entity piece) {
 
 bool ChessSystem::killPiece(entt::entity piece) {
 	if (!ctx.world.try_get<CompPiece>(piece)) return false;
-	ctx.world.destroy(piece);
+	ctx.space.destroy(piece);
 	return true;
 }

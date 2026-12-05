@@ -13,7 +13,7 @@ set(VISUALRAY_HDRS "${VISUALRAY3D_ROOT}/include/")
 set(VISUALRAY_DLLS "${VISUALRAY3D_ROOT}/${CMAKE_BUILD_TYPE}/bin/")
 set(VISUALRAY_LIBS "${VISUALRAY3D_ROOT}/${CMAKE_BUILD_TYPE}/lib/")
 
-message("==================" ${VISUALRAY_DLLS})
+message("==================" ${CMAKE_BUILD_TYPE})
 
 target_include_directories(chess PRIVATE
 	${VISUALRAY_HDRS}
