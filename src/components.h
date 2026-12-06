@@ -1,5 +1,5 @@
 #pragma once
-#include "enums.h"
+#include "common/enums.h"
 #include <visualray/thirdparty/EnTT/entt.hpp>
 
 struct CompCell {

@@ -6,8 +6,7 @@ constexpr CellData::CellData(PieceType type, PieceTeam team)
 :	vray::Strong<uint8_t>(((uint8_t)type << 1) | (uint8_t)team) {}
 
 PieceTeam CellData::getTeam() const {
-	return (value & (uint8_t)PieceTeam::WHITE) 
-		? PieceTeam::WHITE : PieceTeam::BLACK;
+	return (value & (uint8_t)PieceTeam::WHITE) ? PieceTeam::WHITE : PieceTeam::BLACK;
 }
 
 PieceType CellData::getType() const {

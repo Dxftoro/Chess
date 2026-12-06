@@ -1,8 +1,8 @@
 #pragma once
 
 #include <chrono>
-#include "enums.h"
-#include "chess_camera_controller.h"
+#include "common/enums.h"
+#include "controllers/chess_camera_controller.h"
 
 class StepSystem {
 	using TimePoint = std::chrono::time_point<std::chrono::steady_clock>;

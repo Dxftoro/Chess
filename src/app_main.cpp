@@ -1,11 +1,11 @@
-#include "free_camera_controller.h"
-#include "chess_camera_controller.h"
+#include "controllers/free_camera_controller.h"
+#include "controllers/chess_camera_controller.h"
 #include "spawner.h"
 #include "chess_system.h"
 #include "king_piece_system.h"
 #include "step_system.h"
 #include "components.h"
-#include "enums.h"
+#include "common/enums.h"
 
 #include <visualray/entry_point.h>
 

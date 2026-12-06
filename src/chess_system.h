@@ -1,7 +1,7 @@
 #pragma once
 
 #include <visualray.h>
-#include "chess_processor.h"
+#include "common/chess_processor.h"
 #include "board_entity_grid.h"
 
 #define TEAM_BLACK { 0.12f, 0.12f, 0.12f }

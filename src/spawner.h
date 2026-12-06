@@ -1,6 +1,6 @@
 #pragma once
 
-#include "enums.h"
+#include "common/enums.h"
 #include "board_entity_grid.h"
 #include <visualray.h>
 
