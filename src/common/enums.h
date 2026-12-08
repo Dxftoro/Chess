@@ -26,8 +26,15 @@ enum class PieceState : uint8_t {
 	MOVING_END
 };
 
+enum class PlayerTeam : uint8_t {
+	BLACK,
+	WHITE,
+	SPECTATOR
+};
+
 /* Some string conversations for defined enums */
 
 const char* pieceTypeToString(PieceType type);
 const char* pieceTeamToString(PieceTeam team);
 const char* pieceStateToString(PieceState state);
+const char* playerTeamToString(PlayerTeam team);
