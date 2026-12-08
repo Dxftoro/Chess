@@ -6,6 +6,7 @@
 #include "step_system.h"
 #include "components.h"
 #include "common/enums.h"
+#include "network/network.h"
 
 #include <visualray/entry_point.h>
 
@@ -19,6 +20,7 @@ private:
 	vray::Console* console;
 	entt::entity player, board;
 	vray::CompCamera* camera;
+	Network network;
 	FreeCameraController freeCamController;
 	ChessCameraController chessCamController;
 	Spawner* spawner;
@@ -29,6 +31,7 @@ private:
 	void loadAssets();
 	void setupCommands();
 	void onTargetRemoved(entt::registry& world, entt::entity entity);
+	void handleNetwork();
 	std::optional<vray::RaycastResult> click(float x, float y, float distance);
 
 public:
@@ -129,6 +132,8 @@ public:
 	}
 
 	void update() override {
+		handleNetwork();
+
 		chessSystem->update(deltaTime(), stepSystem);
 		stepSystem->update(deltaTime());
 		if (!console->isOpened()) freeCamController.update(camera);
@@ -261,6 +266,14 @@ void Chess::setupCommands() {
 	});
 
 	//console->execute("aabbs 1");
+}
+
+void Chess::handleNetwork() {
+	network.poll();
+
+	network.getMessageBuffer()->each([this](const NetworkMessage& message) {
+
+	});
 }
 
 void Chess::loadAssets() {

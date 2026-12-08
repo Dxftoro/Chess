@@ -22,7 +22,6 @@ struct CompPieceTarget {
 };
 
 /* Tag-components */
-
 struct CompPieceSelected {
 	bool dummy = true;
 };
