@@ -5,6 +5,14 @@
 #include <enet/enet.h>
 #include <print>
 
+
+ENetAddress setupAddress(const std::string& ip, unsigned int port) {
+	ENetAddress address;
+	enet_address_set_host(&address, ip.c_str());
+	address.port = port;
+	return address;
+}
+
 Network::Network()
 	: _peer(nullptr), _host(nullptr),
 	onConnect(nullptr), onDisconnect(nullptr),
@@ -19,13 +27,6 @@ Network::~Network() {
 	if (_host.get()) enet_host_destroy(_host.get());
 	enet_deinitialize();
 	delete messageBuffer;
-}
-
-ENetAddress Network::setupAddress(const std::string& ip, unsigned int port) {
-	ENetAddress address;
-	enet_address_set_host(&address, ip.c_str());
-	address.port = port;
-	return address;
 }
 
 void Network::host(const std::string& ip, unsigned int port) {
@@ -116,13 +117,13 @@ void Network::poll() {
 	while (enet_host_service(_host.get(), &event, 0) > 0) {
 		switch (event.type) {
 		case ENET_EVENT_TYPE_CONNECT:
-			if (onConnect) onConnect(this, event.peer, messageBuffer->getContext());
+			if (onConnect) onConnect(this, event.peer);
 			break;
 		case ENET_EVENT_TYPE_RECEIVE:
 			messageBuffer->push(NetworkMessage(event.peer, event.packet));
 			break;
 		case ENET_EVENT_TYPE_DISCONNECT:
-			if (onDisconnect) onDisconnect(this, event.peer, messageBuffer->getContext());
+			if (onDisconnect) onDisconnect(this, event.peer);
 			break;
 		}
 	}

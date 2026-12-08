@@ -1,11 +1,11 @@
 #pragma once
 #include <iostream>
 #include <string>
+#include <functional>
 
 #include "network_instance.h"
 #include "network_message.h"
-
-class NetworkMessageBuffer;
+#include "network_message_buffer.h"
 
 class NetworkException : public std::runtime_error {
 public:
@@ -19,13 +19,11 @@ private:
 	NetworkMessageBuffer* messageBuffer;
 	bool hosting, connected;
 
-	using ConnectionCallback = void (*)(Network*, NetworkPeer, void* context);
+	using ConnectionCallback = std::function<void(Network*, NetworkPeer)>;
 	ConnectionCallback onConnect, onDisconnect;
 
 	Network(const Network&) = delete;
 	Network& operator=(const Network&) = delete;
-
-	ENetAddress setupAddress(const std::string& ip, unsigned int port);
 
 public:
 	Network();
@@ -48,9 +46,8 @@ public:
 	template <PacketOne T>
 	void sendTo(const NetworkPeer& peer, const T& data) { sendTo(peer, (const char*)&data, sizeof(T)); }
 
-	void setContext(void* context) { messageBuffer->context = context; }
-	void onConnectReceived(ConnectionCallback onConnect) { this->onConnect = onConnect; }
-	void onDisconnectReceived(ConnectionCallback onDisconnect) { this->onDisconnect = onDisconnect; }
+	void onConnectReceived(const ConnectionCallback& onConnect) { this->onConnect = onConnect; }
+	void onDisconnectReceived(const ConnectionCallback& onDisconnec) { this->onDisconnect = onDisconnect; }
 
 	bool isHosting() const { return hosting; }
 	bool isConnected() const { return connected; }

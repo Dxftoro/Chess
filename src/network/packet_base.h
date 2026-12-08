@@ -2,9 +2,7 @@
 #include <stdint.h>
 #include <type_traits>
 
-enum class PacketType : uint8_t {
-	UNKNOWN
-};
+using PacketType = uint32_t;
 
 template <PacketType Type>
 class Packet {

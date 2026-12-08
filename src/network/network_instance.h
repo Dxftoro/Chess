@@ -1,6 +1,6 @@
 #pragma once
 
-#include "packet_types.h"
+#include "packet_base.h"
 
 typedef struct _ENetPeer ENetPeer;
 typedef struct _ENetHost ENetHost;
@@ -21,24 +21,22 @@ public:
 
 class NetworkPeer : public NetworkInstance<ENetPeer> {
 public:
-	NetworkPeer(ENetPeer* peer) { this->instance = peer; }
-
-	void setData(void* data) { this->instance->data = data; }
-	void* getData() const { return this->instance->data; }
+	NetworkPeer(ENetPeer* peer);
+	void setData(void* data);
+	void* getData() const;
 };
 
 class NetworkHost : public NetworkInstance<ENetHost> {
 public:
-	NetworkHost(ENetHost* host) { this->instance = host; }
+	NetworkHost(ENetHost* host);
 };
 
 class NetworkPacket : public NetworkInstance<ENetPacket> {
 public:
-	NetworkPacket(ENetPacket* packet) { this->instance = packet; }
-
-	void* getData() const { return this->instance->data; }
-	size_t getDataSize() const { return this->instance->dataLength; }
-	PacketType getDataType() const { return (PacketType)((uint8_t*)this->instance->data)[0]; }
+	NetworkPacket(ENetPacket* packet);
+	void* getData() const;
+	size_t getDataSize() const;
+	PacketType getDataType() const;
 
 	template <PacketOne T>
 	T* data() const { return (T*)getData(); }
