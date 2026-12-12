@@ -269,11 +269,6 @@ void Chess::setupCommands() {
 }
 
 void Chess::handleNetwork() {
-	network.poll();
-
-	network.getMessageBuffer()->each([this](const NetworkMessage& message) {
-
-	});
 }
 
 void Chess::loadAssets() {
