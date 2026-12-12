@@ -3,25 +3,22 @@
 #include "network/packet_base.h"
 #include "network/id_t.h"
 #include "common/chess_board.h"
-
 #include <visualray/util/lsid.h>
 
-class Nid : public lsid::Sid32 {
-	consteval Nid(const char* input) : lsid::Sid32(input) {}
-};
+using namespace lsid::literals;
 
-class UnknownPacket : public Packet<Nid("PCT_UNKNOWN")> {
+class UnknownPacket : public Packet<"PCT_UNKNOWN"_sid> {
 public:
 };
 
-class ServerHelloPacket : public Packet<Nid("PCT_SERVER_HELLO")> {
+class ServerHelloPacket : public Packet<"PCT_SERVER_HELLO"_sid> {
 private:
 	PlayerTeam team;
 	ChessBoard board;
 
 public:
-	ServerHello(PlayerTeam _team, const ChessBoard& _board) : team(_team), board(_board) {}
-	ServerHello() : team(PlayerTeam::SPECTATOR) {}
+	ServerHelloPacket(PlayerTeam _team, const ChessBoard& _board) : team(_team), board(_board) {}
+	ServerHelloPacket() : team(PlayerTeam::SPECTATOR) {}
 
 	PlayerTeam getTeam() const { return team; }
 	ChessBoard& getBoard() { return board; }
@@ -32,7 +29,7 @@ struct StepPoint {
 	uint32_t col = 0;
 };
 
-class PlayerStepPacket : public Packet<Nid("PCT_PLAYER_STEP")> {
+class PlayerStepPacket : public Packet<"PCT_PLAYER_STEP"_sid> {
 private:
 	StepPoint source;
 	StepPoint destination;
@@ -46,7 +43,7 @@ public:
 	StepPoint getDestination() const { return destination; }
 };
 
-class StepConfirmedPacket : public Packet<Nid("PCT_PLAYER_STEP")> {
+class StepConfirmedPacket : public Packet<"PCT_PLAYER_STEP"_sid> {
 private:
 	bool confirmed;
 
@@ -57,11 +54,11 @@ public:
 	bool isConfirmed() const { return confirmed; }
 };
 
-class PlayerReady : public Packet<Nid("PCT_PLAYER_READY")> {
+class PlayerReady : public Packet<"PCT_PLAYER_READY"_sid> {
 private:
 };
 
-class PlayerReadyConfirmedPacket : public Packet<Nid("PCT_PLAYER_READY_CONFIRMED")> {
+class PlayerReadyConfirmedPacket : public Packet<"PCT_PLAYER_READY_CONFIRMED"_sid> {
 private:
 	bool confirmed;
 
@@ -72,7 +69,7 @@ public:
 	bool isConfirmed() const { return confirmed; }
 };
 
-class PlayerConnectedPacket : public Packet<Nid("PCT_PLAYER_CONNECTED")> {
+class PlayerConnectedPacket : public Packet<"PCT_PLAYER_CONNECTED"_sid> {
 private:
 	id_t playerId;
 	bool disconnected;
@@ -80,7 +77,7 @@ private:
 public:
 	PlayerConnectedPacket(id_t _playerId, bool _disconnected)
 	:	playerId(_playerId), disconnected(_disconnected) {}
-	PlayerConnectedPacket() : playerId(NULL_CLIENT), disconnected(false) {}
+	PlayerConnectedPacket() : playerId(NULL_ID), disconnected(false) {}
 
 	id_t getPlayerId() const { return playerId; }
 	bool isDisconnected() const { return disconnected; }
