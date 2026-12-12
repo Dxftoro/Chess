@@ -16,7 +16,7 @@ set(SOURCES
     "src/step_system.cpp"
     "src/network/network_message.cpp"
     "src/network/network.cpp"
- "src/network/network_message_buffer.cpp" "src/network/network_instance.cpp")
+ "src/network/network_message_buffer.cpp" "src/network/network_instance.cpp" "src/client_data.cpp")
 
 add_subdirectory ("thirdparty/enet")
 
