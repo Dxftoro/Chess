@@ -2,7 +2,10 @@
 
 #include "network/id_t.h"
 #include "network/network_instance.h"
+#include "network/rigid_pool.h"
 #include "common/enums.h"
+
+constexpr auto CLIENT_POOL_SIZE = 32;
 
 class ClientData {
 private:
@@ -27,3 +30,5 @@ public:
 	id_t getId() const { return id; }
 	PlayerTeam getPlayerTeam() const { return team; }
 };
+
+using ClientPool = RigidPool<ClientData, CLIENT_POOL_SIZE>;
